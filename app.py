@@ -173,7 +173,7 @@ def index():
            FROM transactions
            JOIN accounts ON accounts.id = transactions.account_id
            WHERE accounts.user_id = ?
-           ORDER BY transactions.id DESC LIMIT 5""",
+           ORDER BY transactions.id DESC LIMIT 10""",
         (session["user_id"],)).fetchall()
     return render_template("index.html", accounts=accounts, total=total, recent=recent)
 
