@@ -29,3 +29,10 @@ Claude (Claude Code)
 Shared screenshots of two problems encountered while testing the application.
 Used Claude's explanations to understand the causes of the problems and identify possible solutions.
 I restored the missing account number line and recreated the database to resolve a CHECK constraint error.
+
+31 Dec 2026
+Claude (Claude Code)
+
+Asked Claude to help me writting the README in English.
+Used the text translated by Claude.
+I added the demo video link.

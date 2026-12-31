@@ -3,7 +3,7 @@
 - **Student:** Ismail Essiz
 - **Student code:** 1009344
 - **Course:** Introduction to Programming, 2026/2027
-- **Demo video:** TODO: add link
+- **Demo video:** https://youtu.be/d533p2_rz2Q
 
 This README was written with the help of Claude. See `AI_Log.md`.
 
@@ -56,6 +56,3 @@ It is faster than bubble sort on long lists.
 
 **Security.** Passwords are saved as hashes, not as normal text. SQL queries use
 `?` to prevent SQL injection. Users can only open their own accounts.
-
-## Demo video
-https://youtu.be/d533p2_rz2Q
