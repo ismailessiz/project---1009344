@@ -6,11 +6,11 @@
     <label>Username
         <input name="username" value="{{ request.form.username }}" minlength="3" maxlength="30" autocomplete="username" required autofocus>
     </label>
-    <label>Password (at least 8 characters)
-        <input name="password" type="password" minlength="8" autocomplete="new-password" required>
+    <label>Password (at least 10 characters)
+        <input name="password" type="password" minlength="10" autocomplete="new-password" required>
     </label>
     <label>Repeat password
-        <input name="confirmation" type="password" minlength="8" autocomplete="new-password" required>
+        <input name="confirmation" type="password" minlength="10" autocomplete="new-password" required>
     </label>
     <button>Register</button>
     <p>Already registered? <a href="{{ url_for('login') }}">Log in</a></p>

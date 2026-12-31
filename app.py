@@ -111,8 +111,8 @@ def register():
     error = None
     if not 3 <= len(username) <= 30:
         error = "Username must have 3 to 30 characters."
-    elif len(password) < 8:
-        error = "Password must have at least 8 characters."
+    elif len(password) < 10:
+        error = "Password must have at least 10 characters."
     elif password != request.form.get("confirmation", ""):
         error = "Passwords do not match."
 
