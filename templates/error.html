@@ -1,0 +1,6 @@
+{% extends "layout.html" %}
+{% block title %}Not found{% endblock %}
+{% block main %}
+<h1>Not found</h1>
+<p>{{ message }} <a href="{{ url_for('index') }}">Go to the start page</a></p>
+{% endblock %}

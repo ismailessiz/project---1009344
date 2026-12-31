@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+{% block title %}Transfer{% endblock %}
+{% block main %}
+{% if accounts %}
+<form class="card narrow" method="post" data-money-form>
+    <h1>Transfer money</h1>
+    <label>From
+        <select name="from_id" data-source>
+            {% for account in accounts %}
+            <option value="{{ account.id }}" data-balance="{{ account.balance }}"
+                {{ "selected" if request.form.from_id == account.id|string }}>{{ account.name }} ({{ account.balance|money }})</option>
+            {% endfor %}
+        </select>
+    </label>
+    <label>To account number
+        <input name="to_number" list="own-accounts" placeholder="IBU12345678" value="{{ request.form.to_number }}" autocomplete="off" required>
+    </label>
+    {# Suggests the user's own accounts; any other account number can be typed #}
+    <datalist id="own-accounts">
+        {% for account in accounts %}
+        <option value="{{ account.number }}">{{ account.name }}</option>
+        {% endfor %}
+    </datalist>
+    <label>Amount in €
+        <input name="amount" type="number" min="0.01" max="9999999.99" step="0.01" value="{{ request.form.amount }}" required>
+    </label>
+    <p data-preview aria-live="polite"></p>
+    <label>Description (optional)
+        <input name="description" maxlength="100" value="{{ request.form.description }}">
+    </label>
+    <button>Send</button>
+</form>
+{% else %}
+<p>You need an account first. <a href="{{ url_for('new_account') }}">Open account</a></p>
+{% endif %}
+{% endblock %}

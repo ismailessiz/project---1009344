@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+{% block title %}{{ "Edit account" if account else "Open account" }}{% endblock %}
+{% block main %}
+{# After an error show what the user typed, otherwise the saved values #}
+{% set name = request.form.get("name", account.name if account else "") %}
+{% set selected = request.form.get("type", account.type if account else "Current") %}
+<form class="card narrow" method="post">
+    <h1>{{ "Edit account" if account else "Open account" }}</h1>
+    <label>Account name
+        <input name="name" value="{{ name }}" maxlength="40" placeholder="e.g. Daily spending" required autofocus>
+    </label>
+    <label>Type
+        <select name="type">
+            {% for type in types %}
+            <option {{ "selected" if type == selected }}>{{ type }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    {% if not account %}
+    <label>First deposit in € (optional)
+        <input name="deposit" type="number" min="0.01" max="9999999.99" step="0.01" value="{{ request.form.deposit }}">
+    </label>
+    {% endif %}
+    <button>Save</button>
+    <a href="{{ url_for('index') }}">Cancel</a>
+</form>
+{% endblock %}

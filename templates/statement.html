@@ -1,0 +1,57 @@
+{% extends "layout.html" %}
+{% block title %}Statement{% endblock %}
+{% block main %}
+<h1>Statement: {{ account.name }}</h1>
+<p class="muted">{{ account.type }} · {{ account.number }} · {{ start }} to {{ end }}</p>
+
+<form class="filters" method="get">
+    <label>From <input type="date" name="start" value="{{ start }}" required></label>
+    <label>To <input type="date" name="end" value="{{ end }}" required></label>
+    <label>Sort by
+        <select name="sort">
+            {% for option in sort_options %}
+            <option value="{{ option }}" {{ "selected" if option == sort }}>{{ option|capitalize }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <button>Show</button>
+    <button name="format" value="csv">Download CSV</button>
+    <button type="button" id="print">Print</button>
+</form>
+
+<dl class="totals">
+    <div><dt>Opening balance</dt><dd>{{ opening|money }}</dd></div>
+    <div><dt>Money in</dt><dd class="in">{{ money_in|money }}</dd></div>
+    <div><dt>Money out</dt><dd class="out">{{ money_out|money }}</dd></div>
+    <div><dt>Closing balance</dt><dd>{{ closing|money }}</dd></div>
+</dl>
+
+{% if transactions %}
+<label class="search">Search in this statement
+    <input type="search" id="search" placeholder="Type, description, account or amount">
+</label>
+<div class="table-wrap">
+<table id="transactions">
+    <thead>
+        <tr><th>Date</th><th>Type</th><th>Description</th><th>Other account</th>
+            <th class="number">Amount</th><th class="number">Balance</th></tr>
+    </thead>
+    <tbody>
+    {% for item in transactions %}
+        <tr>
+            <td>{{ item.created_at[:16] }}</td>
+            <td>{{ item.kind|replace("_", " ")|capitalize }}</td>
+            <td>{{ item.description }}</td>
+            <td>{% if item.other_number %}{{ item.other_number }}{% elif "transfer" in item.kind %}Closed account{% endif %}</td>
+            <td class="number {{ 'in' if item.incoming else 'out' }}">{{ "+" if item.incoming else "−" }}{{ item.amount|money }}</td>
+            <td class="number">{{ item.balance_after|money }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+<p id="no-results" hidden>No transactions match your search.</p>
+{% else %}
+<p>No transactions in this period.</p>
+{% endif %}
+{% endblock %}

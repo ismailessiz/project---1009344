@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+{% block title %}Summary{% endblock %}
+{% block main %}
+<h1>Summary</h1>
+{% if by_kind %}
+<h2>Money in and out per month</h2>
+<div class="card">
+    {% for row in by_month %}
+    <h3>{{ row.month }}</h3>
+    <div class="bar-row"><span>In</span><progress class="bar-in" max="{{ largest }}" value="{{ row.money_in }}"></progress><span class="number">{{ row.money_in|money }}</span></div>
+    <div class="bar-row"><span>Out</span><progress class="bar-out" max="{{ largest }}" value="{{ row.money_out }}"></progress><span class="number">{{ row.money_out|money }}</span></div>
+    {% endfor %}
+</div>
+<h2>By transaction type</h2>
+<div class="table-wrap">
+<table>
+    <thead><tr><th>Type</th><th class="number">Count</th><th class="number">Total</th><th class="number">Average</th></tr></thead>
+    <tbody>
+    {% for row in by_kind %}
+        <tr><td>{{ row.kind|replace("_", " ")|capitalize }}</td><td class="number">{{ row.count }}</td>
+            <td class="number">{{ row.total|money }}</td><td class="number">{{ row.average|money }}</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+<p class="muted">Transfers between your own accounts count as both money in and money out.</p>
+{% else %}
+<p>There are no transactions yet.</p>
+{% endif %}
+{% endblock %}

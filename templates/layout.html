@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{% endblock %} | Bank Simulator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+    <header>
+        <nav>
+            <a class="brand" href="{{ url_for('index') }}">Bank Simulator</a>
+            {% if session.user_id %}
+                <a href="{{ url_for('index') }}">Accounts</a>
+                <a href="{{ url_for('cash') }}">Deposit / Withdraw</a>
+                <a href="{{ url_for('transfer') }}">Transfer</a>
+                <a href="{{ url_for('summary') }}">Summary</a>
+                <a class="right" href="{{ url_for('logout') }}">Log out ({{ session.username }})</a>
+            {% else %}
+                <a class="right" href="{{ url_for('login') }}">Log in</a>
+                <a href="{{ url_for('register') }}">Register</a>
+            {% endif %}
+        </nav>
+    </header>
+    <main>
+        {% for category, message in get_flashed_messages(with_categories=true) %}
+            <p class="message {{ category }}" role="alert">{{ message }}</p>
+        {% endfor %}
+        {% block main %}{% endblock %}
+    </main>
+    <footer>Educational project. No real money is used.</footer>
+</body>
+</html>
