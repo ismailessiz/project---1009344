@@ -3,19 +3,21 @@
 - **Student:** Ismail Essiz
 - **Student code:** 1009344
 - **Course:** Introduction to Programming, 2026/2027
-- **Demonstration video:** TODO: add link (maximum three minutes)
+- **Demo video:** TODO: add link
+
+This README was written with the help of Claude. See `AI_Log.md`.
 
 ## What it does
 
-This web application simulates a small bank, for students and beginners who want
-to practise managing money without using real money. After registering, a user can:
+This is a small bank website for students who want to practise using a bank
+account. It does not use real money. A user can:
 
-- open, view, edit and close bank accounts;
-- deposit and withdraw money;
-- transfer money to any account in the simulator, if the balance is high enough;
-- see a statement for any period with opening balance, money in, money out and
-  closing balance, then sort, search, print or download it as CSV;
-- see monthly totals and statistics on the summary page.
+- register, log in and log out
+- open, edit and close accounts
+- deposit and withdraw money
+- send money to another account
+- see an account statement, and search, sort, print or download it
+- see totals on the summary page
 
 ## How to run
 
@@ -24,54 +26,36 @@ pip install -r requirements.txt
 flask run
 ```
 
-Open http://127.0.0.1:5000. The database file `bank.db` is created automatically.
-To try transfers, open two accounts and copy the number of one of them.
-Setting a `SECRET_KEY` environment variable is optional; without it, users must
-log in again after a server restart.
+Then open http://127.0.0.1:5000. The database is created automatically.
 
 ## Files
 
-| File | Purpose |
-|---|---|
-| `app.py` | Flask application: database connection, routes and form validation |
-| `helpers.py` | Login decorator, money and date functions, account numbers, merge sort |
-| `schema.sql` | `CREATE TABLE` statements |
-| `requirements.txt` | Python packages |
-| `templates/layout.html` | Shared page layout and navigation bar |
-| `templates/register.html`, `login.html` | Registration and login |
-| `templates/index.html` | Account list, total balance and recent activity |
-| `templates/account_form.html` | Form to open or edit an account |
-| `templates/cash.html` | Deposits and withdrawals |
-| `templates/transfer.html` | Transfers |
-| `templates/statement.html` | Account statement |
-| `templates/summary.html` | Statistics |
-| `templates/error.html` | Page for error 404 |
-| `static/styles.css` | Design, mobile layout and print layout |
-| `static/script.js` | Live search, balance preview, confirmation and printing |
-| `AI_Log.md` | Record of AI use |
+- `app.py`: the pages (routes), form checks and database queries
+- `helpers.py`: small functions, such as the login check and merge sort
+- `schema.sql`: creates the database tables
+- `requirements.txt`: the Python package that is needed
+- `templates/`: the HTML pages. `layout.html` has the menu that all pages share
+- `static/styles.css`: colours and design, also for mobile screens
+- `static/script.js`: live search, balance preview, close confirmation and print button
+- `AI_Log.md`: how AI was used
 
 ## Design decisions
 
-**Database.** One user has many accounts, and one account has many transactions.
+**Database.** There are three tables: `users`, `accounts` and `transactions`.
+One user can have many accounts, and one account can have many transactions.
+They are connected with foreign keys. Money is saved in cents, because decimal
+numbers can cause small mistakes.
 
-- `users`: id, username, hash
-- `accounts`: id, user_id → users, number, name, type, balance, created_at
-- `transactions`: id, account_id → accounts, other_account_id → accounts, kind,
-  amount, balance_after, description, created_at
+**Transfers.** The app checks the balance first. If there is not enough money,
+the transfer is refused. Both accounts are updated together, so money cannot
+get lost in the middle.
 
-Money is stored as whole cents because decimal numbers such as 0.1 are not exact
-in a computer. A transfer writes two transactions, one for each account.
+**Algorithm.** Merge sort is used to sort the statement by date or amount. It
+splits the list into halves, sorts them and joins them again in the right order.
+It is faster than bubble sort on long lists.
 
-**Transfers.** The `UPDATE` query only changes the balance if the result is not
-negative. Both sides of the transfer are saved with one commit, so money cannot
-leave one account without arriving in the other.
+**Security.** Passwords are saved as hashes, not as normal text. SQL queries use
+`?` to prevent SQL injection. Users can only open their own accounts.
 
-**Closing accounts.** Only an account with a zero balance can be closed.
-
-**Algorithm.** The statement is sorted with a hand-written merge sort in `helpers.py`, by
-date or amount. It splits the list in half, sorts both halves and merges them. It
-takes O(n log n) time, which is faster than bubble or selection sort, O(n²), on
-long statements.
-
-**Security.** Passwords are stored as hashes, all queries use `?` placeholders,
-and every account query checks that the account belongs to the logged-in user.
+## Demo video
+https://youtu.be/d533p2_rz2Q
