@@ -11,6 +11,7 @@
     {% for account in accounts %}
     <article class="card">
         <h2>{{ account.name }}</h2>
+        <p class="muted">{{ account.type }} · {{ account.number }}</p>
         <p class="muted">Opened: {{ account.created_at[:10] }}</p>
         <p class="balance">{{ account.balance|money }}</p>
         <div class="actions">
