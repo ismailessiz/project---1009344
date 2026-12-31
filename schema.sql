@@ -11,7 +11,7 @@ CREATE TABLE IF NOT EXISTS accounts (
     user_id INTEGER NOT NULL,
     number TEXT NOT NULL UNIQUE,
     name TEXT NOT NULL,
-    type TEXT NOT NULL CHECK (type IN ('Current', 'Savings', 'Student')),
+    type TEXT NOT NULL CHECK (type IN ('Current', 'Savings', 'Student', 'Business')),
     balance INTEGER NOT NULL DEFAULT 0 CHECK (balance >= 0),
     created_at TEXT NOT NULL,
     FOREIGN KEY (user_id) REFERENCES users (id)

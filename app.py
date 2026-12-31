@@ -23,7 +23,7 @@ app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 app.config["DATABASE"] = os.path.join(app.root_path, "bank.db")
 app.jinja_env.filters["money"] = money
 
-ACCOUNT_TYPES = ["Current", "Savings", "Student"]
+ACCOUNT_TYPES = ["Current", "Savings", "Student", "Business"]
 # Sort options on the statement page: name -> (dictionary key, descending?)
 SORT_OPTIONS = {
     "newest": ("id", True),
